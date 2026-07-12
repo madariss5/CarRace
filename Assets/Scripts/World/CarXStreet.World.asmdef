@@ -1,0 +1,21 @@
+{
+    "name": "CarXStreet.World",
+    "rootNamespace": "CarXStreet.World",
+    "references": [
+        "CarXStreet.Core",
+        "CarXStreet.Managers",
+        "CarXStreet.Utilities",
+        "CarXStreet.Save",
+        "Unity.Addressables",
+        "Unity.ResourceManager"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

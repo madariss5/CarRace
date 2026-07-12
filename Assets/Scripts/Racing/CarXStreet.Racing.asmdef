@@ -1,0 +1,22 @@
+{
+    "name": "CarXStreet.Racing",
+    "rootNamespace": "CarXStreet.Racing",
+    "references": [
+        "CarXStreet.Core",
+        "CarXStreet.Managers",
+        "CarXStreet.Cars",
+        "CarXStreet.Save",
+        "CarXStreet.Traffic",
+        "CarXStreet.Utilities",
+        "CarXStreet.AI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

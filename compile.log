@@ -1,0 +1,40 @@
+[Licensing::Module] Trying to connect to existing licensing client channel...
+Built from '6000.3/staging' branch; Version is '6000.3.17f1 (cf0352b38e81) revision 13566802'; Using compiler version '194234433'; Build Type 'Release'
+OS: 'Windows 11  (10.0.26200) CoreSingleLanguage' Language: 'en' Physical Memory: 15894 MB
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-yogib" at "2026-07-10T14:01:46.2061059Z"
+BatchMode: 1, IsHumanControllingUs: 0, StartBugReporterOnCrash: 0, Is64bit: 1
+System  architecture: x64
+Process architecture: x64
+Date: 2026-07-10T14:01:46Z
+[Licensing::Client] Code 10 while verifying Licensing Client signature (process Id: 13108, path: "C:/Program Files/Unity/Hub/Editor/6000.3.17f1/Editor/Data/Resources/Licensing/Client/Unity.Licensing.Client.exe")
+[Licensing::Module] LicensingClient has failed validation; ignoring
+[Licensing::Client] Handshaking with LicensingClient:
+  Version:                 1.18.1+9fbee8e
+  Session Id:              593f7ffc7f284f768aca8ac1e9f76354
+  Correlation Id:          973f971df19d2f3b95faef5434836ac7
+  External correlation Id: 942944250827069559
+  Machine Id:              LGneTAxl7R8IzYpS8MeShsEns5s=
+[Licensing::Module] Successfully connected to LicensingClient on channel: "LicenseClient-yogib" (connect: 0.00s, validation: 0.00s, handshake: 0.06s)
+[Licensing::IpcConnector] Successfully connected to: "LicenseClient-yogib-notifications" at "2026-07-10T14:01:46.2656604Z"
+[Licensing::Module] Error: Access token is unavailable; failed to update
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] License group:
+  Id: 13469828134543-UnityPersXXXX
+  Product: Unity Personal
+  Type: Assigned
+  Expiration: Unlimited
+[Licensing::Client] Successfully updated license, isAsync: True, time: 0.00
+[Licensing::Client] Successfully resolved entitlement details
+[Licensing::Module] Licensing Background thread has ended after 0.07s
+
+COMMAND LINE ARGUMENTS:
+C:\Program Files\Unity\Hub\Editor\6000.3.17f1\Editor\Unity.exe
+-batchmode
+-quit
+-projectPath
+d:\UnityProjects\CarXStreetClone
+-logFile
+d:\UnityProjects\CarXStreetClone\compile.log
+Successfully changed project path to: d:\UnityProjects\CarXStreetClone
+D:/UnityProjects/CarXStreetClone
+Exiting without the bug reporter. Application will terminate with return code 1

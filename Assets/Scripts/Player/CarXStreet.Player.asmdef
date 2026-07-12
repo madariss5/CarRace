@@ -1,0 +1,23 @@
+{
+    "name": "CarXStreet.Player",
+    "rootNamespace": "CarXStreet.Player",
+    "references": [
+        "CarXStreet.Core",
+        "CarXStreet.Cars",
+        "CarXStreet.Managers",
+        "CarXStreet.Utilities",
+        "CarXStreet.Input",
+        "CarXStreet.Camera",
+        "CarXStreet.UI",
+        "CarXStreet.Gameplay"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

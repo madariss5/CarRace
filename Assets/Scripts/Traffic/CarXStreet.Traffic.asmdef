@@ -1,0 +1,22 @@
+{
+    "name": "CarXStreet.Traffic",
+    "rootNamespace": "CarXStreet.Traffic",
+    "references": [
+        "CarXStreet.Core",
+        "CarXStreet.Cars",
+        "CarXStreet.Managers",
+        "CarXStreet.Utilities",
+        "CarXStreet.World",
+        "Unity.Addressables",
+        "Unity.ResourceManager"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

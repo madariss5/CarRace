@@ -1,0 +1,22 @@
+{
+    "name": "CarXStreet.Police",
+    "rootNamespace": "CarXStreet.Police",
+    "references": [
+        "CarXStreet.Core",
+        "CarXStreet.AI",
+        "CarXStreet.Cars",
+        "CarXStreet.Managers",
+        "CarXStreet.Traffic",
+        "CarXStreet.Utilities",
+        "CarXStreet.World"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

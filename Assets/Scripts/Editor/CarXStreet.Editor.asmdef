@@ -1,0 +1,37 @@
+{
+    "name": "CarXStreet.Editor",
+    "rootNamespace": "CarXStreet.Editor",
+    "references": [
+        "CarXStreet.Core",
+        "CarXStreet.Cars",
+        "CarXStreet.Player",
+        "CarXStreet.Camera",
+        "CarXStreet.Managers",
+        "CarXStreet.Utilities",
+        "CarXStreet.Input",
+        "CarXStreet.World",
+        "CarXStreet.Traffic",
+        "CarXStreet.Racing",
+        "CarXStreet.Police",
+        "CarXStreet.Career",
+        "CarXStreet.Gameplay",
+        "CarXStreet.UI",
+        "CarXStreet.Save",
+        "Unity.Addressables.Editor",
+        "Unity.Cinemachine",
+        "Unity.InputSystem",
+        "Unity.TextMeshPro",
+        "Unity.ugui"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

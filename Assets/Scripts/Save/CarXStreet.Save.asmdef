@@ -1,0 +1,16 @@
+{
+    "name": "CarXStreet.Save",
+    "rootNamespace": "CarXStreet.Save",
+    "references": [
+        "CarXStreet.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

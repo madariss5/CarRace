@@ -1,0 +1,16 @@
+{
+    "name": "CarXStreet.Utilities",
+    "rootNamespace": "CarXStreet.Utilities",
+    "references": [
+        "CarXStreet.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

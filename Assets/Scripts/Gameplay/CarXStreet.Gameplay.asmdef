@@ -1,0 +1,25 @@
+{
+    "name": "CarXStreet.Gameplay",
+    "rootNamespace": "CarXStreet.Gameplay",
+    "references": [
+        "CarXStreet.Core",
+        "CarXStreet.Managers",
+        "CarXStreet.Save",
+        "CarXStreet.Cars",
+        "CarXStreet.Utilities",
+        "CarXStreet.World",
+        "CarXStreet.Traffic",
+        "CarXStreet.Racing",
+        "CarXStreet.Police",
+        "CarXStreet.Career"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

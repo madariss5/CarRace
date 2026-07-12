@@ -1,0 +1,19 @@
+{
+    "name": "CarXStreet.Managers",
+    "rootNamespace": "CarXStreet.Managers",
+    "references": [
+        "CarXStreet.Core",
+        "CarXStreet.Utilities",
+        "Unity.Addressables",
+        "Unity.ResourceManager"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

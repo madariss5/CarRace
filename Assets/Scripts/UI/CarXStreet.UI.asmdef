@@ -1,0 +1,28 @@
+{
+    "name": "CarXStreet.UI",
+    "rootNamespace": "CarXStreet.UI",
+    "references": [
+        "CarXStreet.Core",
+        "CarXStreet.Managers",
+        "CarXStreet.Cars",
+        "CarXStreet.Input",
+        "CarXStreet.Save",
+        "CarXStreet.Gameplay",
+        "CarXStreet.Racing",
+        "CarXStreet.World",
+        "CarXStreet.Police",
+        "CarXStreet.Career",
+        "CarXStreet.Utilities",
+        "Unity.TextMeshPro",
+        "Unity.ugui"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
