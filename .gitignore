@@ -41,6 +41,7 @@ Desktop.ini
 *.aab
 *.keystore
 !debug.keystore
+Build/signing.local.txt
 
 # Plastic / Collaborate
 *.private
