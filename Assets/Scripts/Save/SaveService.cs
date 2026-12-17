@@ -44,28 +44,25 @@ namespace CarXStreet.Save
 
         public void Load()
         {
-            if (File.Exists(SaveFilePath))
-            {
-                try
-                {
-                    var json = File.ReadAllText(SaveFilePath);
-                    _data = JsonUtility.FromJson<PlayerSaveData>(json) ?? PlayerSaveData.CreateDefault();
-                }
-                catch (Exception ex)
-                {
-                    Debug.LogWarning($"[SaveService] Failed to load save: {ex.Message}. Using defaults.");
-                    _data = PlayerSaveData.CreateDefault();
-                }
-            }
-            else
-            {
-                _data = PlayerSaveData.CreateDefault();
-                Save();
-            }
-
+            _data = TryReadProfile(SaveFilePath) ?? TryReadProfile(SaveFilePath + ".bak");
+            bool newProfile = _data == null;
+            _data ??= PlayerSaveData.CreateDefault();
             RebuildCustomizationLookup();
+            if (newProfile && !File.Exists(SaveFilePath) && !File.Exists(SaveFilePath + ".bak"))
+                Save();
             EnsureCareerData();
             DataChanged?.Invoke(_data);
+        }
+
+        static PlayerSaveData TryReadProfile(string path)
+        {
+            if (!File.Exists(path)) return null;
+            try { return JsonUtility.FromJson<PlayerSaveData>(File.ReadAllText(path)); }
+            catch (Exception ex)
+            {
+                Debug.LogWarning($"[SaveService] Cannot read {Path.GetFileName(path)}: {ex.Message}");
+                return null;
+            }
         }
 
         public void Save()
@@ -77,7 +74,13 @@ namespace CarXStreet.Save
 
             SyncCustomizationArray();
             var json = JsonUtility.ToJson(_data, true);
-            File.WriteAllText(SaveFilePath, json);
+            var temp = SaveFilePath + ".tmp";
+            Directory.CreateDirectory(Application.persistentDataPath);
+            File.WriteAllText(temp, json);
+            if (File.Exists(SaveFilePath))
+                File.Replace(temp, SaveFilePath, SaveFilePath + ".bak");
+            else
+                File.Move(temp, SaveFilePath);
             DataChanged?.Invoke(_data);
         }
 
@@ -99,7 +102,7 @@ namespace CarXStreet.Save
             return false;
         }
 
-        public bool CanAfford(int price) => _data != null && _data.Currency >= price;
+        public bool CanAfford(int price) => _data != null && price >= 0 && _data.Currency >= price;
 
         public bool TryPurchaseCar(string carId, int price, out string error)
         {
