@@ -42,11 +42,29 @@ namespace CarXStreet.World.Streaming
             }
         }
 
-        void Awake() => Initialize();
+        bool _addressablesReady;
+        AsyncOperationHandle<UnityEngine.AddressableAssets.ResourceLocators.IResourceLocator> _initialization;
+
+        async void Awake()
+        {
+            Initialize();
+            _initialization = Addressables.InitializeAsync(false);
+            try
+            {
+                await _initialization.Task;
+                if (!_destroyed)
+                    _addressablesReady = _initialization.Status == AsyncOperationStatus.Succeeded;
+            }
+            catch (System.Exception ex) { Debug.LogError("[World] Addressables initialization: " + ex.Message); }
+            finally
+            {
+                if (_initialization.IsValid()) Addressables.Release(_initialization);
+            }
+        }
 
         void Update()
         {
-            if (_playerTransform == null || _worldMap == null || _settings == null)
+            if (!_addressablesReady || _playerTransform == null || _worldMap == null || _settings == null)
             {
                 return;
             }
@@ -85,7 +103,9 @@ namespace CarXStreet.World.Streaming
             foreach (var loaded in _unloadScratch) UnloadCell(loaded);
 
             var loadsStarted = _loading.Count;
-            foreach (var target in desired)
+            var ordered = new List<Vector2Int>(desired);
+            ordered.Sort((a, b) => (a - cell).sqrMagnitude.CompareTo((b - cell).sqrMagnitude));
+            foreach (var target in ordered)
             {
                 if (_loadedChunks.ContainsKey(target) || _placeholderChunks.ContainsKey(target) || _loading.Contains(target))
                 {
