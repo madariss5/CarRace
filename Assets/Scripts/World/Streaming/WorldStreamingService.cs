@@ -28,7 +28,8 @@ namespace CarXStreet.World.Streaming
         readonly Dictionary<Vector2Int, GameObject> _placeholderChunks = new();
         readonly HashSet<Vector2Int> _loading = new();
         float _updateTimer;
-        Vector2Int _lastCell = new(int.MinValue, int.MinValue);
+        bool _destroyed;
+        readonly List<Vector2Int> _unloadScratch = new();
 
         public WorldMapDefinition WorldMap => _worldMap;
 
@@ -74,27 +75,19 @@ namespace CarXStreet.World.Streaming
         void TickStreaming()
         {
             var cell = WorldToCell(_playerTransform.position);
-            if (cell == _lastCell && _loadedChunks.Count > 0)
-            {
-                return;
-            }
-
-            _lastCell = cell;
             var desired = BuildDesiredCells(cell, _settings.LoadRadius);
             var unload = BuildDesiredCells(cell, _settings.UnloadRadius);
+            _unloadScratch.Clear();
+            foreach (var loaded in _loadedChunks.Keys)
+                if (!unload.Contains(loaded)) _unloadScratch.Add(loaded);
+            foreach (var loaded in _placeholderChunks.Keys)
+                if (!unload.Contains(loaded)) _unloadScratch.Add(loaded);
+            foreach (var loaded in _unloadScratch) UnloadCell(loaded);
 
-            foreach (var loaded in new List<Vector2Int>(_loadedChunks.Keys))
-            {
-                if (!unload.Contains(loaded))
-                {
-                    UnloadCell(loaded);
-                }
-            }
-
-            var loadsStarted = 0;
+            var loadsStarted = _loading.Count;
             foreach (var target in desired)
             {
-                if (_loadedChunks.ContainsKey(target) || _loading.Contains(target))
+                if (_loadedChunks.ContainsKey(target) || _placeholderChunks.ContainsKey(target) || _loading.Contains(target))
                 {
                     continue;
                 }
@@ -134,14 +127,34 @@ namespace CarXStreet.World.Streaming
                 return;
             }
 
-            await handle.Task;
+            try { await handle.Task; }
+            catch (System.Exception ex) { Debug.LogWarning(ex.Message); }
             _loading.Remove(cell);
+            if (_destroyed || _playerTransform == null || !BuildDesiredCells(WorldToCell(_playerTransform.position), _settings.UnloadRadius).Contains(cell))
+            {
+                if (handle.IsValid())
+                {
+                    if (handle.Status == AsyncOperationStatus.Succeeded) Addressables.ReleaseInstance(handle);
+                    else Addressables.Release(handle);
+                }
+                return;
+            }
             if (handle.Status == AsyncOperationStatus.Succeeded)
             {
                 _loadedChunks[cell] = handle;
                 ApplyOptimizationHints(handle.Result);
                 _chunkLoadedEvent?.Raise();
             }
+            else if (handle.IsValid()) Addressables.Release(handle);
+        }
+
+        void OnDestroy()
+        {
+            _destroyed = true;
+            _unloadScratch.Clear();
+            _unloadScratch.AddRange(_loadedChunks.Keys);
+            _unloadScratch.AddRange(_placeholderChunks.Keys);
+            foreach (var cell in _unloadScratch) UnloadCell(cell);
         }
 
         static bool AddressableExists(string key)
