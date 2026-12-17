@@ -1,4 +1,6 @@
 #if UNITY_EDITOR
+using System;
+using System.Linq;
 using CarXStreet.Cars.Customization;
 using CarXStreet.Cars.ScriptableObjects;
 using CarXStreet.Core.Bootstrap;
@@ -12,6 +14,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using Object = UnityEngine.Object;
 
 namespace CarXStreet.Editor
 {
@@ -47,7 +50,12 @@ namespace CarXStreet.Editor
             var muscleEntry = CreateCatalogEntry("muscle_01", "V8 Dominator", "High torque muscle car.", 45000, false, musclePrefab, muscleDef);
             var tunerEntry = CreateCatalogEntry("tuner_01", "Drift Spec", "Lightweight drift build.", 62000, false, tunerPrefab, tunerDef);
 
-            var catalog = CreateCatalog(new[] { sportEntry, muscleEntry, tunerEntry });
+            var starterEntries = new[] { sportEntry, muscleEntry, tunerEntry };
+            var previousCatalog = AssetDatabase.LoadAssetAtPath<CarCatalog>("Assets/ScriptableObjects/Garage/SO_CarCatalog.asset");
+            var previousEntries = previousCatalog != null ? previousCatalog.Entries : null;
+            var catalog = CreateCatalog(starterEntries.Concat((previousEntries ?? Array.Empty<CarCatalogEntry>())
+                .Where(entry => entry != null && !starterEntries.Any(starter => starter.CarId == entry.CarId)))
+                .ToArray());
             var catalogService = CreateCatalogService(catalog);
             var uiPrefab = CreateGarageUiPrefab();
             SetupGarageScene(catalogService, uiPrefab);
@@ -405,3 +413,4 @@ namespace CarXStreet.Editor
     }
 }
 #endif
+

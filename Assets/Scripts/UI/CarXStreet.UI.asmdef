@@ -14,7 +14,8 @@
         "CarXStreet.Career",
         "CarXStreet.Utilities",
         "Unity.TextMeshPro",
-        "Unity.ugui"
+        "Unity.ugui",
+        "Unity.InputSystem"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],
@@ -26,3 +27,4 @@
     "versionDefines": [],
     "noEngineReferences": false
 }
+

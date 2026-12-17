@@ -1,6 +1,9 @@
 name: Android APK
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/android-apk.yml']
 permissions:
   contents: read
 jobs:
@@ -10,9 +13,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          lfs: true
+          lfs: false
+          persist-credentials: false
+      - name: Check representative scene and model downloads
+        run: |
+          git lfs pull --include="Assets/Racing_Game/Scene/Garage.unity,Assets/Scenes/OpenWorld.unity,Assets/Racing_Game/Models/Cars/Buggy/Buggy.fbx" --exclude=""
       - name: Verify assets
         run: |
+          git lfs pull
           git lfs fsck
           python3 tools/verify-lfs.py
       - name: Build ARM64 APK
@@ -32,3 +40,4 @@ jobs:
           name: Overtake-ARM64-APK
           path: Builds/Android/*.apk
           if-no-files-found: error
+

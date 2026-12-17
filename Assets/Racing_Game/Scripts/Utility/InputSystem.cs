@@ -25,6 +25,7 @@ namespace ALIyerEdon
 
 
 		float motorInput, steerInput;
+		bool touchGas, touchBrake;
 		bool handBrake;
 
 		[Header("Components")]
@@ -53,11 +54,11 @@ namespace ALIyerEdon
 				PlayerPrefs.SetFloat("accelSensibility", 10f);
 
 
-			vJoystick = joystick.GetComponent<ALIyerEdon.Joystick>();
+			vJoystick = joystick != null ? joystick.GetComponent<ALIyerEdon.Joystick>() : null;
 
 			if (autoSwitchPlatform)
 			{
-#if UNITY_EDITOR || UNITY_WEBGL || UNITY_STANDALONE || UNITY_WSA || UNITY_64
+#if UNITY_EDITOR || UNITY_WEBGL || UNITY_STANDALONE || UNITY_WSA
 				controlType = InputType.Keyboard;
 #else
 						controlType = InputType.Mobile;			
@@ -101,13 +102,15 @@ namespace ALIyerEdon
 			if (!controller || !canControl)
 				return;
 
-			if (accelInput)
+			if (controlType == InputType.Mobile && accelInput)
 			{
 				// Controll steering (mobile)	
 				// 		
 				if (Input.acceleration.x > 0.2f || Input.acceleration.x < -0.2f)
 				{
-					steerInput = Input.acceleration.x * Time.deltaTime * accelSensibility;
+					steerInput = Mathf.Lerp(steerInput,
+						Mathf.Clamp(Input.acceleration.x * accelSensibility * 0.4f, -1f, 1f),
+						1f - Mathf.Exp(-Time.unscaledDeltaTime / Mathf.Max(0.01f, accelSmooth)));
 				}
 				else
 				{
@@ -116,8 +119,8 @@ namespace ALIyerEdon
 
 			}
 
-			if (sWheelControl)
-				steerInput = vJoystick.GetHorizontal(0) * Time.deltaTime * 23;
+			if (controlType == InputType.Mobile && sWheelControl && vJoystick != null)
+				steerInput = Mathf.Clamp(vJoystick.GetHorizontal(0) * 0.38333f, -1f, 1f);
 
 
 			if (controlType == InputType.Keyboard)
@@ -140,6 +143,9 @@ namespace ALIyerEdon
 					FindObjectOfType<Pause_Menu>().Pause();
 			}
 
+			if (controlType == InputType.Mobile)
+				motorInput = touchBrake ? -1f : touchGas ? 1f : 0f;
+
 			controller.Move(motorInput, steerInput, handBrake);
 
 		}
@@ -147,13 +153,13 @@ namespace ALIyerEdon
 		public void Throttle()
 		{
 			if (controlType == InputType.Mobile)
-				motorInput = 1f;
+				touchGas = true;
 		}
 
 		public void ThrottleRelease()
 		{
 			if (controlType == InputType.Mobile)
-				motorInput = 0;
+				touchGas = false;
 		}
 
 		public void Steer(bool state)
@@ -161,9 +167,9 @@ namespace ALIyerEdon
 			if (controlType == InputType.Mobile)
 			{
 				if (state)
-					steerInput = Mathf.Lerp(steerInput, 1f, Time.deltaTime * 25);
+					steerInput = 1f;
 				else
-					steerInput = Mathf.Lerp(steerInput, -1f, Time.deltaTime * 25);
+					steerInput = -1f;
 			}
 		}
 
@@ -178,16 +184,33 @@ namespace ALIyerEdon
 		{
 			if (controlType == InputType.Mobile)
 			{
-				if (state)
-					motorInput = -1f;
-				else
-					motorInput = 0;
+				touchBrake = state;
 			}
 		}
 
 		public void Hand_Brake(bool state)
 		{
 			handBrake = state;
+		}
+
+		void OnApplicationFocus(bool focused)
+		{
+			if (!focused) ResetTouchInput();
+		}
+
+		void OnApplicationPause(bool paused)
+		{
+			if (paused) ResetTouchInput();
+		}
+
+		void OnDisable() => ResetTouchInput();
+
+		void ResetTouchInput()
+		{
+			if (controlType != InputType.Mobile) return;
+			touchGas = touchBrake = handBrake = false;
+			motorInput = steerInput = 0f;
+			if (controller != null) controller.Move(0f, 0f, false);
 		}
 
 		public void LoadLevel(string name)

@@ -195,7 +195,7 @@ namespace CarXStreet.World.Streaming
             var chunk = GameObject.CreatePrimitive(PrimitiveType.Cube);
             chunk.name = $"Chunk_{descriptor.ChunkId}";
             chunk.transform.SetParent(_chunkRoot, false);
-            chunk.transform.position = position + new Vector3(0f, -0.5f, 0f);
+            chunk.transform.position = position + new Vector3(_settings.CellSize * .5f, -0.5f, _settings.CellSize * .5f);
             chunk.transform.localScale = new Vector3(_settings.CellSize, 1f, _settings.CellSize);
             chunk.isStatic = true;
             chunk.layer = LayerMask.NameToLayer(GameLayers.Ground);
@@ -288,3 +288,4 @@ namespace CarXStreet.World.Streaming
         }
     }
 }
+

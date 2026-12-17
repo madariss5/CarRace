@@ -41,15 +41,15 @@ namespace CarXStreet.Editor
                 try
                 {
                     var random = new System.Random(unchecked(descriptor.GridCoordinate.x * 73856093 ^ descriptor.GridCoordinate.y * 19349663));
-                    Slab(root.transform, "Ground", Vector3.zero + Vector3.down*.6f, new Vector3(size,1,size), asphalt, true);
+                    Slab(root.transform, "Ground", new Vector3(size * .5f, -.5f, size * .5f), new Vector3(size,1,size), asphalt, true);
                     int blocks = Mathf.Max(2, Mathf.RoundToInt(size / 64f));
                     float step = size / blocks;
                     float road = Mathf.Min(14f, step*.3f);
                     for (int x=0; x<blocks; x++)
                     for (int z=0; z<blocks; z++)
                     {
-                        float px = -size*.5f + (x+.5f)*step;
-                        float pz = -size*.5f + (z+.5f)*step;
+                        float px = (x + .5f) * step;
+                        float pz = (z + .5f) * step;
                         float width = step-road;
                         Slab(root.transform,"Sidewalk",new Vector3(px,.02f,pz),new Vector3(width,.24f,width),concrete,true);
                         if ((x+z)%5 != 0)
@@ -76,8 +76,8 @@ namespace CarXStreet.Editor
                         float lineZ = pz-step*.5f;
                         for(float d=road;d<step-road;d+=8f)
                         {
-                            Slab(root.transform,"LaneMark",new Vector3(lineX,-.085f,lineZ+d),new Vector3(.15f,.03f,3f),paint,false);
-                            Slab(root.transform,"LaneMark",new Vector3(lineX+d,-.085f,lineZ),new Vector3(3f,.03f,.15f),paint,false);
+                            Slab(root.transform,"LaneMark",new Vector3(lineX,.012f,lineZ+d),new Vector3(.15f,.012f,3f),paint,false);
+                            Slab(root.transform,"LaneMark",new Vector3(lineX+d,.012f,lineZ),new Vector3(3f,.012f,.15f),paint,false);
                         }
                     }
                     var path = Output + "/" + descriptor.ChunkId + ".prefab";
@@ -112,3 +112,4 @@ namespace CarXStreet.Editor
     }
 }
 #endif
+
